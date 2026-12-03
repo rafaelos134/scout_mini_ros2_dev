@@ -37,6 +37,10 @@ def generate_launch_description():
         executable='scout_base_node',
         output='screen',
         emulate_tty=True,
+        # O nó sai (código 0) se não detectar o protocolo CAN em 5 s no start; sem respawn a base
+        # ficava morta (sem /odom, sem teleop) quando os sensores subiam juntos. Tenta de novo.
+        respawn=True,
+        respawn_delay=2.0,
         parameters=[{
                 'use_sim_time': launch.substitutions.LaunchConfiguration('use_sim_time'),
                 'port_name': launch.substitutions.LaunchConfiguration('port_name'),                

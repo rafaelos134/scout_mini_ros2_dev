@@ -1,0 +1,22 @@
+# Scout Mini: Livox MID-360 (CustomMsg) + its internal IMU
+topics:
+  pointcloud: "/livox/lidar"
+  imu: "/livox/imu"
+
+calibration: # T_IMU_LIDAR (LiDAR -> IMU), MID-360 factory value (same as fastlio_mid360.yaml)
+  translation: [-0.011, -0.02329, 0.04412]
+  rotation: [1, 0, 0,
+             0, 1, 0,
+             0, 0, 1]
+
+lidar:
+  min_range_m: 0.5 # drops returns from the robot body
+  max_range_m: 70
+
+# TF: BIEVR-LIO gets its OWN map frame. The Scout base driver already owns
+# odom -> base_link (wheel odometry); if BIEVR also used "odom", base_link would
+# end up with two parents. Same idea as FAST-LIO (camera_init -> body) on the
+# lapinha setup: each estimator keeps its own tree, compared via topics
+# (/odom vs /bievr_lio/odom), never merged in TF.
+map:
+  frame: "bievr_map"

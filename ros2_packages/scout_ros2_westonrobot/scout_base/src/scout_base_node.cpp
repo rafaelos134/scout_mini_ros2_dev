@@ -37,5 +37,7 @@ int main(int argc, char **argv) {
     robot->Run();
   }
 
+  robot.reset();
+  rclcpp::shutdown();
   return 0;
 }

@@ -91,7 +91,7 @@ class ScoutMessenger {
 
     for (int i = 0; i < 4; ++i) {
       // actuator_hs_state
-      uint8_t motor_id = actuator.actuator_hs_state[i].motor_id;
+      uint8_t motor_id = i;
 
       status_msg.actuator_states[motor_id].rpm =
           actuator.actuator_hs_state[i].rpm;
@@ -101,7 +101,7 @@ class ScoutMessenger {
           actuator.actuator_hs_state[i].pulse_count;
 
       // actuator_ls_state
-      motor_id = actuator.actuator_ls_state[i].motor_id;
+      motor_id = i;
 
       status_msg.actuator_states[motor_id].driver_voltage =
           actuator.actuator_ls_state[i].driver_voltage;

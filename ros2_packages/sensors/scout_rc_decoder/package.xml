@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>scout_rc_decoder</name>
+  <version>0.1.0</version>
+  <description>Decodes the AgileX Scout RC transmitter state (CAN 0x241, protocol V2) into sensor_msgs/Joy.</description>
+  <maintainer email="scout@example.com">scout</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

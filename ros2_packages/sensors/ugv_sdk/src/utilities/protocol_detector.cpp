@@ -11,6 +11,16 @@
 #include "utilities/stopwatch.hpp"
 
 namespace westonrobot {
+// O callback do CAN guarda `this`. A thread do asio mantém o AsyncCAN vivo
+// (shared_from_this na leitura pendente), então é preciso parar a thread
+// antes do detector ser destruído, senão ela escreve em memória já liberada.
+ProtocolDetector::~ProtocolDetector() {
+  if (can_) {
+    can_->Close();
+    can_->SetReceiveCallback(nullptr);
+  }
+}
+
 bool ProtocolDetector::Connect(std::string can_name) {
   can_ = std::make_shared<AsyncCAN>(can_name);
   can_->SetReceiveCallback(

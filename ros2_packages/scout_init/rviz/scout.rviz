@@ -1,0 +1,92 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Fixed Frame: base_link
+    Frame Rate: 30
+    Background Color: 48; 48; 48
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Cell Size: 1
+    Plane Cell Count: 20
+    Reference Frame: base_footprint
+  - Class: rviz_default_plugins/RobotModel
+    Name: RobotModel
+    Enabled: true
+    Value: true
+    Description Source: Topic
+    Description Topic:
+      Value: /robot_description
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Visual Enabled: true
+    Collision Enabled: false
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Value: true
+    Show Names: true
+    Show Axes: true
+    Show Arrows: false
+    Marker Scale: 0.5
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Livox MID-360
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /livox/points
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 255; 255; 255
+    Position Transformer: XYZ
+  - Class: rviz_default_plugins/PointCloud2
+    Name: RoboSense
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /rslidar_points
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 255; 170; 0
+    Position Transformer: XYZ
+  - Class: rviz_default_plugins/Image
+    Name: D455 color
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /robot1/D455_1/color/image_raw
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Normalize Range: false
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Target Frame: base_link
+      Distance: 4.0
+      Pitch: 0.5
+      Yaw: 3.9

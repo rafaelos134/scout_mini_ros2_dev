@@ -163,7 +163,7 @@ void ScoutBaseRos::Run() {
     AgxControlMode robot_control;
     keep_running_ = true;
     rclcpp::Rate rate(50);
-    while (keep_running_) {
+    while (keep_running_ && rclcpp::ok()) {
       messenger->PublishStateToROS();
       robot_control = robot_->GetRobotState().system_state.control_mode;
       if (auto_reconnect_ && robot_control == CONTROL_MODE_STANDBY) {
@@ -203,7 +203,7 @@ void ScoutBaseRos::Run() {
     messenger->SetupSubscription();
     rclcpp::Rate rate(50);
     keep_running_ = true;
-    while (keep_running_) {
+    while (keep_running_ && rclcpp::ok()) {
       messenger->PublishStateToROS();
       rclcpp::spin_some(shared_from_this());
       rate.sleep();

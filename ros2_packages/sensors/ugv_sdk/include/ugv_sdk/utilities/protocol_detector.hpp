@@ -18,6 +18,8 @@
 namespace westonrobot {
 class ProtocolDetector {
  public:
+  ~ProtocolDetector();
+
   bool Connect(std::string can_name);
 
   ProtocolVersion DetectProtocolVersion(uint32_t timeout_sec);
