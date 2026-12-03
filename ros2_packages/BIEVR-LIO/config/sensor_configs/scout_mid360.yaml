@@ -20,3 +20,14 @@ lidar:
 # (/odom vs /bievr_lio/odom), never merged in TF.
 map:
   frame: "bievr_map"
+
+# ---- Scout: valores que diferem do config/params.yaml do BIEVR-LIO-SLAM ----
+# (o sensor_config é carregado por último e vence o params.yaml em cada chave)
+preprocess:
+  downsample_resolution_m: 0.1 # o fork usa 0.05; 0.1 é o do BIEVR-LIO original que já rodava no Scout
+
+loop_closure:
+  use_gps_altitude: False # o Scout não tem GPS (/gps/fix)
+
+debug:
+  trajectory_path: "" # o params.yaml do fork aponta para uma pasta do autor

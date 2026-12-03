@@ -21,6 +21,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(std_srvs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(tf2 REQUIRED)
@@ -35,10 +36,19 @@ find_package(yaml-cpp REQUIRED)    # shared config_loader.h parses plain YAML fi
 # Livox is optional: only livox_ros_driver2 exists for ROS2.
 find_package(livox_ros_driver2 QUIET)
 
+# Loop closure is optional: without bievr_pgo (GTSAM + PCL) the odometry still
+# builds and runs, it just cannot be enabled from the config.
+find_package(bievr_pgo QUIET)
+
+# Localization is optional in the same way: without bievr_localization the
+# odometry still builds and runs, it just cannot be enabled from the config.
+find_package(bievr_localization QUIET)
+
 set(ament_dependencies
   rclcpp
   sensor_msgs
   nav_msgs
+  std_srvs
   geometry_msgs
   std_msgs
   tf2
@@ -51,6 +61,14 @@ if(livox_ros_driver2_FOUND)
   message(STATUS "bievr_lio_ros2: livox_ros_driver2 found, enabling Livox support.")
 else()
   message(STATUS "bievr_lio_ros2: livox_ros_driver2 NOT found, building without Livox support.")
+endif()
+
+if(bievr_localization_FOUND)
+  # The prior map is published straight from its PCL cloud, so pcl_conversions
+  # rides along with localization rather than being a hard dependency of the
+  # odometry-only build.
+  find_package(pcl_conversions REQUIRED)
+  list(APPEND ament_dependencies pcl_conversions)
 endif()
 
 # ---- Executables ----
@@ -76,7 +94,27 @@ foreach(target process_topics process_bag)
   if(livox_ros_driver2_FOUND)
     target_compile_definitions(${target} PRIVATE BIEVR_WITH_LIVOX)
   endif()
+  if(bievr_pgo_FOUND)
+    target_compile_definitions(${target} PRIVATE BIEVR_WITH_PGO)
+    target_link_libraries(${target} bievr_pgo::bievr_pgo)
+  endif()
+  if(bievr_localization_FOUND)
+    target_compile_definitions(${target} PRIVATE BIEVR_WITH_LOCALIZATION)
+    target_link_libraries(${target} bievr_localization::bievr_localization)
+  endif()
 endforeach()
+
+if(bievr_pgo_FOUND)
+  message(STATUS "bievr_lio_ros2: bievr_pgo found, loop closure available.")
+else()
+  message(STATUS "bievr_lio_ros2: bievr_pgo NOT found, building without loop closure.")
+endif()
+
+if(bievr_localization_FOUND)
+  message(STATUS "bievr_lio_ros2: bievr_localization found, localization available.")
+else()
+  message(STATUS "bievr_lio_ros2: bievr_localization NOT found, building without localization.")
+endif()
 
 # ---- Install ----
 install(TARGETS process_topics process_bag
